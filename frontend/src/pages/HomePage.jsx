@@ -95,7 +95,7 @@ const HomePage = () => {
   console.log(handleLogout);
 
   return (
-    <Layout>
+    <>
 
       {/* Hero Section */}
         <section className="position-relative py-5 overflow-hidden" style={{ fontFamily: 'Poppins, sans-serif' }}>
@@ -320,7 +320,7 @@ const HomePage = () => {
           </div>
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 

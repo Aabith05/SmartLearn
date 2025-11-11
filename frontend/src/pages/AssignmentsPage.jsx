@@ -228,7 +228,7 @@ const Assignments = () => {
   };
 
   return (
-    <Layout>
+  <>
       <style>{`
         .btn-gradient {
           background: linear-gradient(90deg, #60a5fa, #3b82f6);
@@ -300,7 +300,7 @@ const Assignments = () => {
           ))}
         </div>
       </div>
-    </Layout>
+</>
   );
 };
 

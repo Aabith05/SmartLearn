@@ -80,7 +80,7 @@ const Instructors = () => {
   ];
 
   return (
-    <Layout>
+    <>
       <div className="container py-5">
         <div className="text-center mb-5">
           <h1 className="display-5 fw-bold">Meet Our Expert Instructors</h1>
@@ -151,7 +151,7 @@ const Instructors = () => {
                   </Link>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };
 

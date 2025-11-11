@@ -42,36 +42,6 @@ const NotFound = () => {
           </button>
         </div>
 
-        {/* Popular Pages */}
-        <div className="bg-white rounded-4 shadow-sm p-4">
-          <h2 className="h5 fw-bold text-dark mb-3">Popular Pages</h2>
-          <div className="row">
-            {[
-              { name: 'Browse Courses', href: '/courses', icon: BookOpen },
-              { name: 'Dashboard', href: '/dashboard', icon: Home },
-              { name: 'Instructors', href: '/instructors', icon: Search },
-              { name: 'Contact Us', href: '/contact', icon: Home }
-            ].map((link, i) => {
-              const Icon = link.icon;
-              return (
-                <div key={i} className="col-12 col-sm-6 mb-3">
-                  <Link
-                    to={link.href}
-                    className="d-flex align-items-center text-decoration-none p-3 border rounded-3 hover-shadow-sm transition-all bg-light-hover"
-                  >
-                    <div
-                      className="me-3 d-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle"
-                      style={{ width: '2.5rem', height: '2.5rem' }}
-                    >
-                      <Icon size={18} />
-                    </div>
-                    <span className="fw-medium text-dark">{link.name}</span>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </div>
 
         {/* Support Prompt */}
         <p className="text-muted mt-4">

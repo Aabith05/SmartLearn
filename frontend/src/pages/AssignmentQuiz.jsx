@@ -23,7 +23,7 @@ const AssignmentQuiz = () => {
   const [timeLeft, setTimeLeft] = useState(300);
 
   useEffect(() => {
-    fetch("/questionpage.json") // must be inside public/
+    fetch("../QuestionPage.json")
       .then((res) => res.json())
       .then((data) => {
         const subjectQuestions = data[subject] || [];
@@ -39,8 +39,8 @@ const AssignmentQuiz = () => {
     return () => clearInterval(timer);
   }, [timeLeft, submitted]);
 
-  // 🚀 Save submission in localStorage
-  const saveSubmission = (finalScore) => {
+  // 🚀 Save submission in localStorage and backend
+  const saveSubmission = async (finalScore) => {
     const submission = {
       subject,
       level,
@@ -49,8 +49,25 @@ const AssignmentQuiz = () => {
       date: new Date().toISOString(),
     };
 
+    // ✅ Save locally
     const prev = JSON.parse(localStorage.getItem("submissions") || "[]");
     localStorage.setItem("submissions", JSON.stringify([...prev, submission]));
+
+    // ✅ Also send to backend (with JWT token)
+    try {
+      const token = localStorage.getItem("token"); // get token
+      await fetch(`${import.meta.env.VITE_API_URL}/api/user/save-assignment`, {
+
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`, // send token
+        },
+        body: JSON.stringify(submission),
+      });
+    } catch (err) {
+      console.error("❌ Error saving submission to backend:", err);
+    }
   };
 
   const handleAnswer = () => {

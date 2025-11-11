@@ -15,7 +15,7 @@ const Contact = () => {
   e.preventDefault();
 
   try {
-    const res = await fetch("http://localhost:5000/api/contact/send-email", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/contact/send-email`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
@@ -67,7 +67,7 @@ const Contact = () => {
   ];
 
   return (
-    <Layout>
+    <>
       <style>{`
         body {
           font-family: 'Poppins', sans-serif;
@@ -260,7 +260,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };
 

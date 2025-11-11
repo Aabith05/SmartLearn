@@ -20,7 +20,7 @@ const Layout = ({ children }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
   const navigation = [
-    { name: "Dashboard", href: "/dashboard", icon: Home },
+    // { name: "Dashboard", href: "/dashboard", icon: Home },
     { name: "Courses", href: "/courses", icon: BookOpen },
     { name: "Instructors", href: "/instructors", icon: Users },
     { name: "Assignments", href: "/assignments", icon: BookOpen },
@@ -33,11 +33,12 @@ const Layout = ({ children }) => {
     navigate("/courses");
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    setIsMobileMenuOpen(false);
-    navigate("/login");
-  };
+const handleLogout = () => {
+  localStorage.clear(); 
+  setIsMobileMenuOpen(false);
+  navigate("/login");
+};
+
 
   return (
     <div className="bg-light min-vh-100 d-flex flex-column">
@@ -100,6 +101,22 @@ const Layout = ({ children }) => {
                 );
               })}
 
+                {/* ✅ Profile (Mobile only) */}
+  <li className="nav-item d-md-none w-100">
+    <Link
+      to="/profile"
+      className={`nav-link d-flex align-items-center gap-2 px-3 py-2 rounded ${
+        isActive("/profile")
+          ? "active fw-semibold text-primary bg-light"
+          : "text-dark"
+      }`}
+      onClick={() => setIsMobileMenuOpen(false)}
+    >
+      <User size={16} />
+      <span>Profile</span>
+    </Link>
+  </li>
+
               {/* ✅ Logout - Mobile only */}
               <li className="nav-item d-md-none w-100">
                 <button
@@ -121,13 +138,15 @@ const Layout = ({ children }) => {
               >
                 <Search size={16} />
               </button>
-              <button
+              {/* <button
                 className="btn btn-light position-relative rounded-circle"
                 title="Notifications"
               >
                 <Bell size={16} />
                 <span className="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
-              </button>
+              </button> */}
+
+              
               <button
                 onClick={handleLogout}
                 className="btn btn-light position-relative rounded-circle text-danger"
@@ -136,12 +155,15 @@ const Layout = ({ children }) => {
                 <LogOut size={16} />
               </button>
 
-              <div
-                className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
-                style={{ width: 32, height: 32 }}
-              >
-                <User size={16} />
-              </div>
+              {/* ✅ Profile icon (clickable) */}
+        <div
+          className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+          style={{ width: 32, height: 32, cursor: "pointer" }}
+          onClick={() => navigate("/profile")} // 👈 navigate to Profile
+          title="View Profile"
+        >
+          <User size={16} />
+        </div>
             </div>
           </div>
         </div>
